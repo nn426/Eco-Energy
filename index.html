@@ -783,7 +783,7 @@
 
       function renderSeatCell(name, query) {
         if (!name) {
-          return `<div class="h-11 rounded-xl border border-dashed border-slate-200 bg-white/40 flex items-center justify-center text-base text-slate-300">—</div>`;
+          return `<div class="h-11 rounded-xl border border-dashed border-slate-200 bg-white/40 flex items-center justify-center text-base text-slate-300 whitespace-nowrap">—</div>`;
         }
         const isDoor = name === '安全門' || name === '後門';
         const isMatch = query && name.toLowerCase().includes(query.toLowerCase());
@@ -800,7 +800,7 @@
           <button
             type="button"
             data-seat-name="${escapeAttr(name)}"
-            class="seat-item h-11 px-1 rounded-xl border text-base font-medium transition flex items-center justify-center text-center cursor-pointer ${classes}"
+            class="seat-item h-11 min-w-0 px-0.5 rounded-xl border text-base font-medium tracking-tighter whitespace-nowrap transition flex items-center justify-center text-center cursor-pointer ${classes}"
           >
             ${escapeAttr(name)}
           </button>
@@ -812,10 +812,10 @@
         busSeatsGrid.innerHTML = busRows
           .map(
             (row) => `
-            <div class="grid grid-cols-[1fr_1fr_12px_1fr_1fr] gap-1.5 items-center">
+            <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_8px_minmax(0,1fr)_minmax(0,1fr)] gap-1 items-center">
               ${renderSeatCell(row.left[0], query)}
               ${renderSeatCell(row.left[1], query)}
-              <div class="text-slate-300 text-center select-none">|</div>
+              <div class="text-slate-300 text-center select-none text-base">|</div>
               ${renderSeatCell(row.right[0], query)}
               ${renderSeatCell(row.right[1], query)}
             </div>
