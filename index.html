@@ -538,6 +538,16 @@
               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-lake-600"
             />
           </div>
+          <div class="flex items-center justify-between gap-2 text-base">
+            <span id="cloud-sync-status" class="text-slate-600">雲端同步：準備中...</span>
+            <button
+              id="manual-cloud-save-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-lake-700 hover:bg-lake-800 text-white font-semibold transition cursor-pointer shrink-0"
+            >
+              立即儲存雲端
+            </button>
+          </div>
         </div>
 
         <div id="dining-tables-grid" class="grid grid-cols-1 gap-4"></div>
@@ -715,23 +725,64 @@
           .replace(/>/g, '&gt;');
       }
 
-      // --- 底部固定分頁切換邏輯 ---
-      function initTabs() {
-        const tabButtons = document.querySelectorAll('.tab-btn');
-        const tabPanels = document.querySelectorAll('.tab-panel');
+      // --- 跨裝置雲端同步狀態與介面更新 ---
+      const cloudStatusEl = document.getElementById('cloud-sync-status');
+      const manualCloudSaveBtn = document.getElementById('manual-cloud-save-btn');
+      let saveCloudFn = null;
+      let isApplyingRemoteSnapshot = false;
 
-        function switchTab(targetId) {
-          tabButtons.forEach((btn) => {
-            const isSelected = btn.dataset.tab === targetId;
-            btn.setAttribute('aria-selected', String(isSelected));
-            btn.classList.toggle('active', isSelected);
-            if (isSelected) {
-              btn.className =
-                'tab-btn active shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer bg-lake-700 text-white';
-            } else {
-              btn.className =
-                'tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100';
-            }
+      function setCloudStatus(text, isError = false) {
+        if (!cloudStatusEl) return;
+        cloudStatusEl.textContent = text;
+        cloudStatusEl.className = isError
+          ? 'text-rose-700 font-medium'
+          : 'text-slate-600';
+      }
+
+      // 將雲端或本機快照套用到分桌抽籤與分房表狀態
+      function applyHandbookSnapshot(snapshot) {
+        if (!snapshot || typeof snapshot !== 'object') return;
+        isApplyingRemoteSnapshot = true;
+        try {
+          if (Array.isArray(snapshot.diningTables)) {
+            snapshot.diningTables.forEach((savedTable) => {
+              const target = diningTables.find((t) => t.id === savedTable.id && t.drawMode);
+              if (target && Array.isArray(savedTable.members)) {
+                target.members = savedTable.members.map((m) => String(m ?? ''));
+              }
+            });
+          }
+
+          if (Array.isArray(snapshot.roomAssignments)) {
+            snapshot.roomAssignments.forEach((savedRoom) => {
+              const targetRoom = roomAssignments.find((r) => r.id === Number(savedRoom.id));
+              if (targetRoom) {
+                targetRoom.room = String(savedRoom.room ?? '');
+              }
+            });
+          }
+
+          renderDiningTables(tableSearchInput ? tableSearchInput.value : '');
+          renderRoomTable(roomSearchInput ? roomSearchInput.value : '');
+        } finally {
+          isApplyingRemoteSnapshot = false;
+        }
+      }
+
+      // 建構目前手冊可跨裝置同步的完整資料快照
+      function buildHandbookSnapshot() {
+        return {
+          diningTables: diningTables.map((t) => ({
+            id: t.id,
+            members: [...t.members]
+          })),
+          roomAssignments: roomAssignments.map((r) => ({
+            id: r.id,
+            room: String(r.room ?? '')
+          })),
+          updatedAt: Date.now()
+        };
+      }
           });
 
           tabPanels.forEach((panel) => {
@@ -845,19 +896,14 @@
       const tableSearchInput = document.getElementById('table-search');
       const TABLE_STORAGE_KEY = 'sun_moon_lake_2026_dining_tables_v1';
 
-      // 從瀏覽器 window.name 或記憶體安全載入已輸入的分桌抽籤名單（不依賴 localStorage，並可搭配雲端同步）
+      // 從瀏覽器 window.name 安全載入已輸入的快照（作為離線/同分頁備援）
       function loadSavedTables() {
         try {
           if (window.name && window.name.startsWith('SML_HANDBOOK_STATE:')) {
             const raw = window.name.slice('SML_HANDBOOK_STATE:'.length);
             const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.diningTables)) {
-              parsed.diningTables.forEach((savedTable) => {
-                const target = diningTables.find((t) => t.id === savedTable.id && t.drawMode);
-                if (target && Array.isArray(savedTable.members)) {
-                  target.members = savedTable.members.map((m) => String(m ?? ''));
-                }
-              });
+            if (parsed) {
+              applyHandbookSnapshot(parsed);
             }
           }
         } catch (err) {
@@ -865,17 +911,15 @@
         }
       }
 
-      // 儲存目前的分桌抽籤名單到 window.name（同一分頁/預覽重新整理或切換皆可保留）
+      // 儲存目前的分桌抽籤與分房資料到 window.name，並觸發跨裝置雲端同步
       function persistTablesState() {
         try {
-          const snapshot = {
-            [TABLE_STORAGE_KEY]: true,
-            diningTables: diningTables.map((t) => ({
-              id: t.id,
-              members: [...t.members]
-            }))
-          };
+          const snapshot = buildHandbookSnapshot();
+          snapshot[TABLE_STORAGE_KEY] = true;
           window.name = 'SML_HANDBOOK_STATE:' + JSON.stringify(snapshot);
+          if (!isApplyingRemoteSnapshot && typeof saveCloudFn === 'function') {
+            saveCloudFn(snapshot);
+          }
         } catch (err) {
           // 忽略寫入例外
         }
@@ -1072,6 +1116,7 @@
             const targetItem = roomAssignments.find((r) => r.id === id);
             if (targetItem) {
               targetItem.room = e.target.value;
+              persistTablesState();
             }
           };
           input.addEventListener('input', syncRoom);
@@ -1085,7 +1130,143 @@
         });
       }
       renderRoomTable();
+
+      if (manualCloudSaveBtn) {
+        manualCloudSaveBtn.addEventListener('click', () => {
+          persistTablesState();
+          if (typeof saveCloudFn === 'function') {
+            saveCloudFn(buildHandbookSnapshot(), true);
+          } else {
+            setCloudStatus('已暫存於目前裝置');
+          }
+        });
+      }
+
+      // 暴露雲端掛載介面給模組腳本使用
+      window.__SML_CLOUD_BRIDGE__ = {
+        applySnapshot: applyHandbookSnapshot,
+        getSnapshot: buildHandbookSnapshot,
+        setStatus: setCloudStatus,
+        registerSaver: (fn) => {
+          saveCloudFn = fn;
+        }
+      };
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // 初始化跨裝置雲端同步（同一活動群組共用公開資料路徑，讓切換裝置也能看到與更新）
+    async function initCrossDeviceSync() {
+      const bridge = window.__SML_CLOUD_BRIDGE__;
+      if (!bridge) return;
+
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          bridge.setStatus('雲端同步：本機暫存模式');
+          return;
+        }
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        bridge.setStatus('雲端同步：連線驗證中...');
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) {
+          bridge.setStatus('雲端同步：未登入，僅保留本機暫存', true);
+          return;
+        }
+
+        const sharedDocRef = doc(
+          db,
+          'artifacts',
+          appId,
+          'public',
+          'data',
+          'sun_moon_lake_2026_handbook',
+          'shared_state'
+        );
+
+        let saveTimer = null;
+
+        async function writeCloudSnapshot(snapshot, immediate = false) {
+          const doWrite = async () => {
+            try {
+              bridge.setStatus('雲端同步：儲存中...');
+              await setDoc(
+                sharedDocRef,
+                {
+                  diningTablesJson: JSON.stringify(snapshot.diningTables || []),
+                  roomAssignmentsJson: JSON.stringify(snapshot.roomAssignments || []),
+                  updatedAt: Date.now(),
+                  updatedBy: user.uid
+                },
+                { merge: true }
+              );
+              bridge.setStatus('雲端同步：已跨裝置儲存');
+            } catch (err) {
+              bridge.setStatus('雲端同步：儲存失敗，已保留本機資料', true);
+            }
+          };
+
+          if (immediate) {
+            if (saveTimer) clearTimeout(saveTimer);
+            await doWrite();
+            return;
+          }
+
+          if (saveTimer) clearTimeout(saveTimer);
+          saveTimer = setTimeout(doWrite, 350);
+        }
+
+        bridge.registerSaver((snapshot, immediate = false) => {
+          writeCloudSnapshot(snapshot, immediate);
+        });
+
+        // 監聽雲端即時變更，切換裝置或他人更新時自動同步顯示
+        onSnapshot(
+          sharedDocRef,
+          (docSnap) => {
+            if (!docSnap.exists()) {
+              bridge.setStatus('雲端同步：已連線（等待輸入）');
+              return;
+            }
+            const data = docSnap.data();
+            try {
+              const parsedTables = data.diningTablesJson ? JSON.parse(data.diningTablesJson) : [];
+              const parsedRooms = data.roomAssignmentsJson ? JSON.parse(data.roomAssignmentsJson) : [];
+              bridge.applySnapshot({
+                diningTables: parsedTables,
+                roomAssignments: parsedRooms
+              });
+              bridge.setStatus('雲端同步：跨裝置資料已同步');
+            } catch (parseErr) {
+              bridge.setStatus('雲端同步：資料解析異常', true);
+            }
+          },
+          (err) => {
+            bridge.setStatus('雲端同步：讀取失敗，已保留本機資料', true);
+          }
+        );
+      } catch (err) {
+        bridge.setStatus('雲端同步：連線不可用，已保留本機資料', true);
+      }
+    }
+
+    initCrossDeviceSync();
   </script>
 </body>
 </html>
