@@ -783,6 +783,24 @@
           updatedAt: Date.now()
         };
       }
+
+      // --- 分頁切換初始化 ---
+      function initTabs() {
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+        const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+
+        function switchTab(targetId) {
+          tabButtons.forEach((btn) => {
+            const isActive = btn.getAttribute('data-tab') === targetId;
+            btn.setAttribute('aria-selected', String(isActive));
+            btn.classList.toggle('active', isActive);
+            if (isActive) {
+              btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+              btn.classList.add('bg-lake-700', 'text-white');
+            } else {
+              btn.classList.remove('bg-lake-700', 'text-white');
+              btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            }
           });
 
           tabPanels.forEach((panel) => {
