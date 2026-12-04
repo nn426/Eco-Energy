@@ -843,6 +843,45 @@
       // --- 餐桌分配渲染、現場抽籤自行輸入與搜尋 ---
       const diningTablesGrid = document.getElementById('dining-tables-grid');
       const tableSearchInput = document.getElementById('table-search');
+      const TABLE_STORAGE_KEY = 'sun_moon_lake_2026_dining_tables_v1';
+
+      // 從瀏覽器 window.name 或記憶體安全載入已輸入的分桌抽籤名單（不依賴 localStorage，並可搭配雲端同步）
+      function loadSavedTables() {
+        try {
+          if (window.name && window.name.startsWith('SML_HANDBOOK_STATE:')) {
+            const raw = window.name.slice('SML_HANDBOOK_STATE:'.length);
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.diningTables)) {
+              parsed.diningTables.forEach((savedTable) => {
+                const target = diningTables.find((t) => t.id === savedTable.id && t.drawMode);
+                if (target && Array.isArray(savedTable.members)) {
+                  target.members = savedTable.members.map((m) => String(m ?? ''));
+                }
+              });
+            }
+          }
+        } catch (err) {
+          // 忽略解析錯誤，維持預設欄位
+        }
+      }
+
+      // 儲存目前的分桌抽籤名單到 window.name（同一分頁/預覽重新整理或切換皆可保留）
+      function persistTablesState() {
+        try {
+          const snapshot = {
+            [TABLE_STORAGE_KEY]: true,
+            diningTables: diningTables.map((t) => ({
+              id: t.id,
+              members: [...t.members]
+            }))
+          };
+          window.name = 'SML_HANDBOOK_STATE:' + JSON.stringify(snapshot);
+        } catch (err) {
+          // 忽略寫入例外
+        }
+      }
+
+      loadSavedTables();
 
       function renderDiningTables(query = '') {
         if (!diningTablesGrid) return;
@@ -944,7 +983,7 @@
           })
           .join('');
 
-        // 綁定輸入與變更事件，即時寫回 diningTables 陣列確保不會遺失
+        // 綁定輸入與變更事件，即時寫回 diningTables 陣列並保存狀態，確保不會遺失
         diningTablesGrid.querySelectorAll('.draw-input').forEach((input) => {
           const syncSlotValue = (e) => {
             const tId = e.target.dataset.tableId;
@@ -952,6 +991,7 @@
             const targetTable = diningTables.find((t) => t.id === tId);
             if (targetTable && Number.isInteger(sIdx) && sIdx >= 0) {
               targetTable.members[sIdx] = e.target.value;
+              persistTablesState();
             }
           };
           input.addEventListener('input', syncSlotValue);
@@ -964,6 +1004,7 @@
             const targetTable = diningTables.find((t) => t.id === tId);
             if (targetTable) {
               targetTable.members.push('');
+              persistTablesState();
               renderDiningTables(tableSearchInput ? tableSearchInput.value : '');
             }
           });
