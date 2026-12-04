@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>智捷能源 2026 日月潭二日遊手冊</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <script>
+    // 設定自訂色彩與字體族，方便手機閱讀與高對比呈現
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             lake: {
@@ -36,25 +34,21 @@
     };
   </script>
   <style>
-    /* 手機優先閱讀模式：基礎字體至少 16px */
+    /* 手機觀看模式：確保基礎字體至少 16px */
     html {
       font-size: 16px;
     }
     body {
-      font-size: 1rem;
+      font-size: 16px;
       line-height: 1.65;
     }
-    /* 自訂捲軸與列印樣式 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    /* 隱藏底部導覽列捲軸，維持精簡俐落 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     @media print {
       .no-print {
@@ -66,26 +60,26 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col text-base">
-  <!-- 頂部主視覺與活動資訊（以手機單欄為主，桌機置中呈現手機寬度容器） -->
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col text-base pb-24">
+  <!-- 頂部主視覺與活動資訊 -->
   <header class="bg-gradient-to-r from-lake-900 via-lake-800 to-teal-800 text-white shadow-lg">
-    <div class="max-w-md mx-auto px-4 py-6">
-      <div class="flex flex-col gap-4">
+    <div class="max-w-md mx-auto px-4 py-5">
+      <div class="flex flex-col gap-3.5">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-sm font-medium mb-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-base font-medium mb-2.5">
             <span>智捷能源 員工旅遊手冊</span>
             <span>•</span>
             <span>山富旅遊</span>
           </div>
-          <h1 class="text-3xl font-bold tracking-tight leading-snug">
+          <h1 class="text-2xl font-bold tracking-tight leading-snug">
             2026 日月潭二日遊
           </h1>
-          <p class="text-lake-100 mt-1.5 text-base">
+          <p class="text-lake-100 mt-1 text-base">
             湖光山色・茶香慢活・桃米生態・尾牙歡聚
           </p>
         </div>
 
-        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-base space-y-2">
+        <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-base space-y-1.5">
           <div class="flex flex-wrap items-baseline gap-1.5">
             <span class="text-amber-300 font-semibold shrink-0">活動日期：</span>
             <span>2026/12/07(一) - 2026/12/08(二)</span>
@@ -103,93 +97,37 @@
     </div>
   </header>
 
-  <!-- 分頁導覽列（手機橫向滑動，字體與點擊區加大） -->
-  <nav aria-label="手冊分頁" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
-    <div class="max-w-md mx-auto px-2">
-      <div id="tab-list" role="tablist" class="flex items-center gap-2 overflow-x-auto py-3">
-        <button
-          role="tab"
-          aria-selected="true"
-          data-tab="info"
-          class="tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-base font-semibold transition-all cursor-pointer bg-lake-700 text-white shadow-sm"
-        >
-          旅遊資訊／注意事項
-        </button>
-        <button
-          role="tab"
-          aria-selected="false"
-          data-tab="itinerary"
-          class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-base font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-100"
-        >
-          每日行程
-        </button>
-        <button
-          role="tab"
-          aria-selected="false"
-          data-tab="hotel"
-          class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-base font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-100"
-        >
-          住宿介紹
-        </button>
-        <button
-          role="tab"
-          aria-selected="false"
-          data-tab="seats"
-          class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-base font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-100"
-        >
-          車輛座位表
-        </button>
-        <button
-          role="tab"
-          aria-selected="false"
-          data-tab="tables"
-          class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-base font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-100"
-        >
-          分桌
-        </button>
-        <button
-          role="tab"
-          aria-selected="false"
-          data-tab="rooms"
-          class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-base font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-100"
-        >
-          分房表
-        </button>
-      </div>
-    </div>
-  </nav>
-
   <!-- 主內容區（手機觀看模式） -->
-  <main class="flex-1 max-w-md w-full mx-auto px-4 py-6">
+  <main class="flex-1 max-w-md w-full mx-auto px-4 py-5">
     <!-- 1. 旅遊資訊 / 注意事項 / 行前必備清單 -->
-    <section id="panel-info" role="tabpanel" class="tab-panel space-y-6">
+    <section id="panel-info" role="tabpanel" class="tab-panel space-y-5">
       <!-- 集合與服務窗口 -->
       <div class="grid grid-cols-1 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-base font-bold text-lake-700 mb-1">台北高鐵站集合</div>
-          <h2 class="text-xl font-bold text-slate-900 mb-2">12/07 07:50</h2>
+          <h2 class="text-xl font-bold text-slate-900 mb-1.5">12/07 07:50</h2>
           <p class="text-base text-slate-700">集合地點：東三門</p>
           <p class="text-base text-slate-700 mt-1">送車人員：林琛學 <span class="font-semibold text-slate-900">0928-789-213</span></p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-base font-bold text-lake-700 mb-1">左營高鐵站集合</div>
-          <h2 class="text-xl font-bold text-slate-900 mb-2">12/07 08:00</h2>
+          <h2 class="text-xl font-bold text-slate-900 mb-1.5">12/07 08:00</h2>
           <p class="text-base text-slate-700">集合地點：二樓大廳星巴克左營高鐵門市前</p>
           <p class="text-base text-slate-700 mt-1">送車人員：陳俊寧 <span class="font-semibold text-slate-900">0916-392-426</span></p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-lake-200 bg-lake-50/40 p-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-lake-200 bg-lake-50/40 p-4 shadow-sm">
           <div class="text-base font-bold text-lake-800 mb-1">團體集合＆服務窗口</div>
-          <h2 class="text-xl font-bold text-slate-900 mb-2">12/07 09:45 台中高鐵 4B 出口</h2>
+          <h2 class="text-xl font-bold text-slate-900 mb-1.5">12/07 09:45 台中高鐵 4B 出口</h2>
           <p class="text-base text-slate-700">隨團領隊：陳俊寧 <span class="font-semibold">0916-392-426</span></p>
           <p class="text-base text-slate-700 mt-1">山富窗口：王怡汝 <span class="font-semibold">0981-954-553</span></p>
         </div>
       </div>
 
       <!-- 搭乘提醒 -->
-      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
-        <h3 class="text-lg font-bold text-amber-900 mb-2.5">搭乘提醒</h3>
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+        <h3 class="text-lg font-bold text-amber-900 mb-2">搭乘提醒</h3>
         <ul class="space-y-2 text-base text-amber-950/90 list-disc list-inside">
           <li>台北／左營以外搭車之貴賓，敬請自行前往月台候車。</li>
           <li>搭乘高鐵 0809 南下車次之貴賓，抵達台中高鐵後，可自由活動待團體同仁會合，統一出發。</li>
@@ -198,7 +136,7 @@
 
       <!-- 高鐵時刻表 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/70">
+        <div class="px-4 py-3.5 border-b border-slate-200 bg-slate-50/70">
           <h3 class="text-lg font-bold text-slate-900">高鐵參考時刻表</h3>
           <p class="text-base text-slate-600 mt-0.5">請依手冊表列班次留意乘車時間</p>
         </div>
@@ -206,31 +144,31 @@
           <table class="w-full text-left border-collapse text-base">
             <thead>
               <tr class="bg-slate-100/80 text-slate-700 border-b border-slate-200">
-                <th class="py-3 px-3.5 font-semibold whitespace-nowrap">日期</th>
-                <th class="py-3 px-3.5 font-semibold whitespace-nowrap">車次</th>
-                <th class="py-3 px-3.5 font-semibold">起訖 / 停靠站與時間</th>
+                <th class="py-3 px-3 font-semibold whitespace-nowrap">日期</th>
+                <th class="py-3 px-3 font-semibold whitespace-nowrap">車次</th>
+                <th class="py-3 px-3 font-semibold">起訖 / 停靠站與時間</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-3.5 font-semibold text-lake-800 whitespace-nowrap">12/07(一)</td>
-                <td class="py-3.5 px-3.5 font-medium whitespace-nowrap">高鐵 0809</td>
-                <td class="py-3.5 px-3.5 text-slate-700">台北 08:11 → 板橋 08:19 → 新竹 08:47 → 苗栗 08:58 → 台中 09:15</td>
+                <td class="py-3 px-3 font-semibold text-lake-800 whitespace-nowrap">12/07(一)</td>
+                <td class="py-3 px-3 font-medium whitespace-nowrap">高鐵 0809</td>
+                <td class="py-3 px-3 text-slate-700">台北 08:11 → 板橋 08:19 → 新竹 08:47 → 苗栗 08:58 → 台中 09:15</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-3.5 font-semibold text-lake-800 whitespace-nowrap">12/07(一)</td>
-                <td class="py-3.5 px-3.5 font-medium whitespace-nowrap">高鐵 0810</td>
-                <td class="py-3.5 px-3.5 text-slate-700">左營 08:25 → 雲林 09:12 → 台中 09:34</td>
+                <td class="py-3 px-3 font-semibold text-lake-800 whitespace-nowrap">12/07(一)</td>
+                <td class="py-3 px-3 font-medium whitespace-nowrap">高鐵 0810</td>
+                <td class="py-3 px-3 text-slate-700">左營 08:25 → 雲林 09:12 → 台中 09:34</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-3.5 font-semibold text-teal-800 whitespace-nowrap">12/08(二)</td>
-                <td class="py-3.5 px-3.5 font-medium whitespace-nowrap">高鐵 1550</td>
-                <td class="py-3.5 px-3.5 text-slate-700">台中 17:04 → 苗栗 17:24 → 新竹 17:39 → 板橋 18:05 → 台北 18:13</td>
+                <td class="py-3 px-3 font-semibold text-teal-800 whitespace-nowrap">12/08(二)</td>
+                <td class="py-3 px-3 font-medium whitespace-nowrap">高鐵 1550</td>
+                <td class="py-3 px-3 text-slate-700">台中 17:04 → 苗栗 17:24 → 新竹 17:39 → 板橋 18:05 → 台北 18:13</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-3.5 font-semibold text-teal-800 whitespace-nowrap">12/08(二)</td>
-                <td class="py-3.5 px-3.5 font-medium whitespace-nowrap">高鐵 0841</td>
-                <td class="py-3.5 px-3.5 text-slate-700">台中 17:17 → 雲林 17:41 → 左營 18:25</td>
+                <td class="py-3 px-3 font-semibold text-teal-800 whitespace-nowrap">12/08(二)</td>
+                <td class="py-3 px-3 font-medium whitespace-nowrap">高鐵 0841</td>
+                <td class="py-3 px-3 text-slate-700">台中 17:17 → 雲林 17:41 → 左營 18:25</td>
               </tr>
             </tbody>
           </table>
@@ -238,42 +176,42 @@
       </div>
 
       <!-- 旅遊注意事項 -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <h3 class="text-lg font-bold text-slate-900 mb-4">旅遊注意事項</h3>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">旅遊注意事項</h3>
         <div class="grid grid-cols-1 gap-3 text-base text-slate-700">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             行程時間安排僅供參考，領隊將視實際天候與路況彈性調整操作。
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             為了貴賓的安全，車輛行駛中請勿站立移動，並請全程緊繫安全帶。
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             旅遊途中若有任何問題或狀況，請第一時間與領隊聯絡，以便為您服務與協助。
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             易暈車體質請於用完早餐後 30 分鐘服用暈車藥。
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             因應政府政策，飯店客房不提供一次性備品（牙刷、牙膏、刮鬍刀、浴帽及梳子），敬請自行攜帶。
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             敬請貴賓攜帶身分證件、健保卡，以及個人需用藥品、防曬用品、保暖衣物與雨具。
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             本次入住飯店全面禁菸，違者依飯店規定加收清潔費（室內吸菸最高可處新台幣一萬元罰鍰）。
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             請穿著輕便服裝，建議穿著好走的布鞋或運動鞋；團體活動請遵守宣布休息與開車時間地點。
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             請視個人體力斟酌行程，若途中有任何不適的情況，請勿勉強並立即告知隨團人員。祝您旅遊愉快，旅途平安！
           </div>
         </div>
       </div>
 
       <!-- 行前必備清單（可互動勾選） -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <div>
             <h3 class="text-lg font-bold text-slate-900">行前必備清單</h3>
             <p class="text-base text-slate-600 mt-0.5">12 月南投山區日夜溫差大，可點擊項目協助打包確認</p>
@@ -287,19 +225,19 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 text-base">
-          <div class="border border-slate-200/80 rounded-xl p-4">
-            <h4 class="font-bold text-lake-800 mb-2.5">證件與交通財物</h4>
-            <ul class="space-y-2.5 checklist-group">
+        <div class="grid grid-cols-1 gap-3.5 text-base">
+          <div class="border border-slate-200/80 rounded-xl p-3.5">
+            <h4 class="font-bold text-lake-800 mb-2">證件與交通財物</h4>
+            <ul class="space-y-2 checklist-group">
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>身分證</span></label></li>
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>健保卡</span></label></li>
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>去程高鐵車票（回程領隊統一發放）</span></label></li>
             </ul>
           </div>
 
-          <div class="border border-slate-200/80 rounded-xl p-4">
-            <h4 class="font-bold text-lake-800 mb-2.5">保暖衣物與穿搭</h4>
-            <ul class="space-y-2.5 checklist-group">
+          <div class="border border-slate-200/80 rounded-xl p-3.5">
+            <h4 class="font-bold text-lake-800 mb-2">保暖衣物與穿搭</h4>
+            <ul class="space-y-2 checklist-group">
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>換洗衣物</span></label></li>
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>防風保暖外套</span></label></li>
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>好走的休閒鞋 / 運動鞋</span></label></li>
@@ -307,17 +245,17 @@
             </ul>
           </div>
 
-          <div class="border border-slate-200/80 rounded-xl p-4">
-            <h4 class="font-bold text-lake-800 mb-2.5">3C 與充電設備</h4>
-            <ul class="space-y-2.5 checklist-group">
+          <div class="border border-slate-200/80 rounded-xl p-3.5">
+            <h4 class="font-bold text-lake-800 mb-2">3C 與充電設備</h4>
+            <ul class="space-y-2 checklist-group">
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>手機、耳機</span></label></li>
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>行動電源、充電線、充電頭</span></label></li>
             </ul>
           </div>
 
-          <div class="border border-slate-200/80 rounded-xl p-4">
-            <h4 class="font-bold text-lake-800 mb-2.5">個人盥洗與保養</h4>
-            <div class="grid grid-cols-1 gap-2.5 checklist-group">
+          <div class="border border-slate-200/80 rounded-xl p-3.5">
+            <h4 class="font-bold text-lake-800 mb-2">個人盥洗與保養</h4>
+            <div class="grid grid-cols-1 gap-2 checklist-group">
               <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>牙刷／牙膏</span></label>
               <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>梳子／刮鬍刀</span></label>
               <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>洗面乳／卸妝用品</span></label>
@@ -328,9 +266,9 @@
             </div>
           </div>
 
-          <div class="border border-slate-200/80 rounded-xl p-4">
-            <h4 class="font-bold text-lake-800 mb-2.5">常備藥品與實用小物</h4>
-            <ul class="space-y-2.5 checklist-group">
+          <div class="border border-slate-200/80 rounded-xl p-3.5">
+            <h4 class="font-bold text-lake-800 mb-2">常備藥品與實用小物</h4>
+            <ul class="space-y-2 checklist-group">
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>個人用藥、暈車／暈船藥</span></label></li>
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>防蚊液</span></label></li>
               <li><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 rounded text-lake-700 shrink-0" /> <span>環保水壺 / 保溫瓶</span></label></li>
@@ -341,18 +279,18 @@
     </section>
 
     <!-- 2. 每日行程 -->
-    <section id="panel-itinerary" role="tabpanel" class="tab-panel hidden space-y-6">
+    <section id="panel-itinerary" role="tabpanel" class="tab-panel hidden space-y-5">
       <!-- DAY 1 -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="pb-4 mb-5 border-b border-slate-100">
-          <span class="inline-block px-3 py-1 rounded-full bg-lake-100 text-lake-800 text-base font-bold mb-1.5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="pb-3.5 mb-4 border-b border-slate-100">
+          <span class="inline-block px-3 py-1 rounded-full bg-lake-100 text-lake-800 text-base font-bold mb-1">
             DAY 1 • 2026/12/07(一)
           </span>
           <h2 class="text-xl font-bold text-slate-900 leading-snug">車埕懷舊・日月潭遊湖・向山之美・尾牙晚宴</h2>
         </div>
 
-        <div class="space-y-3.5 mb-6">
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+        <div class="space-y-3 mb-5">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
             <span class="w-7 h-7 rounded-full bg-lake-700 text-white text-base font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
             <div>
               <div class="font-bold text-base text-slate-900">台中高鐵站集合出發</div>
@@ -360,7 +298,7 @@
             </div>
           </div>
 
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
             <span class="w-7 h-7 rounded-full bg-lake-700 text-white text-base font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
             <div>
               <div class="font-bold text-base text-slate-900">車埕老街 & 風味團體合菜</div>
@@ -368,7 +306,7 @@
             </div>
           </div>
 
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
             <span class="w-7 h-7 rounded-full bg-lake-700 text-white text-base font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
             <div>
               <div class="font-bold text-base text-slate-900">伊達邵碼頭商店街 & 日月潭搭船遊湖（伊達邵 → 玄光寺 → 水社）</div>
@@ -376,7 +314,7 @@
             </div>
           </div>
 
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
             <span class="w-7 h-7 rounded-full bg-lake-700 text-white text-base font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
             <div>
               <div class="font-bold text-base text-slate-900">向山遊客中心 → 辦理飯店入住 → 飯店尾牙晚宴</div>
@@ -387,23 +325,23 @@
 
         <!-- DAY 1 景點介紹卡片 -->
         <h3 class="text-lg font-bold text-slate-800 mb-3">第一天精選景點介紹</h3>
-        <div class="grid grid-cols-1 gap-4">
-          <article class="border border-slate-200 rounded-xl p-4 bg-white">
-            <h4 class="font-bold text-lg text-lake-800 mb-2">車埕老街</h4>
+        <div class="grid grid-cols-1 gap-3.5">
+          <article class="border border-slate-200 rounded-xl p-3.5 bg-white">
+            <h4 class="font-bold text-lg text-lake-800 mb-1.5">車埕老街</h4>
             <p class="text-base text-slate-700 leading-relaxed">
               南投車埕老街是集集鐵道支線終點的懷舊小鎮，被譽為「小京都」或「最後的火車站」，充滿日式木造風情。早期因伐木業興盛，如今保留木業展示館、貯木池、老街建築等歷史遺蹟，結合鐵道風光、木工 DIY 與在地美食（如木桶便當），是充滿文青感與日式風情的山城景點。
             </p>
           </article>
 
-          <article class="border border-slate-200 rounded-xl p-4 bg-white">
-            <h4 class="font-bold text-lg text-lake-800 mb-2">日月潭搭船遊湖</h4>
+          <article class="border border-slate-200 rounded-xl p-3.5 bg-white">
+            <h4 class="font-bold text-lg text-lake-800 mb-1.5">日月潭搭船遊湖</h4>
             <p class="text-base text-slate-700 leading-relaxed">
               日月潭的美由山與水共同交融而成，宛如圖畫山水，水氣及層次分明的山景變化渾然天成，享有臺灣八景的美譽。伊達邵市內有風味餐廳、特產店等，並設有表演舞台，讓遊客在享受美食之餘，還能欣賞邵族歌舞表演。
             </p>
           </article>
 
-          <article class="border border-slate-200 rounded-xl p-4 bg-white">
-            <h4 class="font-bold text-lg text-lake-800 mb-2">向山遊客中心</h4>
+          <article class="border border-slate-200 rounded-xl p-3.5 bg-white">
+            <h4 class="font-bold text-lg text-lake-800 mb-1.5">向山遊客中心</h4>
             <p class="text-base text-slate-700 leading-relaxed">
               位處臺 21 線水社隧道附近，鳥瞰建築猶如雙手環抱整個日月潭湖光山色，擁有兩個長度達 34 公尺、高 8 公尺超大跨度頂版結構。湖光山色穿過寬闊跨距空間映入眼簾，創造人與自然對話的舞台，宛如一件建築藝術品。
             </p>
@@ -412,16 +350,16 @@
       </div>
 
       <!-- DAY 2 -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="pb-4 mb-5 border-b border-slate-100">
-          <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-700 text-base font-bold mb-1.5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="pb-3.5 mb-4 border-b border-slate-100">
+          <span class="inline-block px-3 py-1 rounded-full bg-forest-100 text-forest-700 text-base font-bold mb-1">
             DAY 2 • 2026/12/08(二)
           </span>
           <h2 class="text-xl font-bold text-slate-900 leading-snug">喝喝茶紅茶主題館・桃米農事體驗・紙教堂・賦歸</h2>
         </div>
 
-        <div class="space-y-3.5 mb-6">
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+        <div class="space-y-3 mb-5">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
             <span class="w-7 h-7 rounded-full bg-forest-700 text-white text-base font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
             <div>
               <div class="font-bold text-base text-slate-900">喝喝茶紅茶主題館</div>
@@ -429,7 +367,7 @@
             </div>
           </div>
 
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
             <span class="w-7 h-7 rounded-full bg-forest-700 text-white text-base font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
             <div>
               <div class="font-bold text-base text-slate-900">桃米社區（百香果農事體驗）＆ 桃米社區風味午餐</div>
@@ -437,7 +375,7 @@
             </div>
           </div>
 
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
             <span class="w-7 h-7 rounded-full bg-forest-700 text-white text-base font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
             <div>
               <div class="font-bold text-base text-slate-900">紙教堂散步參觀 → 台中高鐵站，賦歸</div>
@@ -448,23 +386,23 @@
 
         <!-- DAY 2 景點介紹卡片 -->
         <h3 class="text-lg font-bold text-slate-800 mb-3">第二天精選景點介紹</h3>
-        <div class="grid grid-cols-1 gap-4">
-          <article class="border border-slate-200 rounded-xl p-4 bg-white">
-            <h4 class="font-bold text-lg text-forest-700 mb-2">喝喝茶紅茶主題館</h4>
+        <div class="grid grid-cols-1 gap-3.5">
+          <article class="border border-slate-200 rounded-xl p-3.5 bg-white">
+            <h4 class="font-bold text-lg text-forest-700 mb-1.5">喝喝茶紅茶主題館</h4>
             <p class="text-base text-slate-700 leading-relaxed">
               臺灣香日月潭紅茶廠「Hohocha 喝喝茶」坐落於距離日月潭約 5 公里的台 21 線上，深木質調日式建築隱身山林綠意間。一樓為結合生產線與參觀動線的「觀光茶廠」，生產線透明化並附解說牌，介紹製茶八大程序。
             </p>
           </article>
 
-          <article class="border border-slate-200 rounded-xl p-4 bg-white">
-            <h4 class="font-bold text-lg text-forest-700 mb-2">桃米社區（百香果農事體驗）</h4>
+          <article class="border border-slate-200 rounded-xl p-3.5 bg-white">
+            <h4 class="font-bold text-lg text-forest-700 mb-1.5">桃米社區（百香果農事體驗）</h4>
             <p class="text-base text-slate-700 leading-relaxed">
               埔里百香果聞名全台，每年七月至隔年一月為主要產季。在果棚底下享受現摘現吃的新鮮滋味，體驗結束後還可以帶走 800 公克的百香果喔！（手冊亦載有桃米社區溪流生態探索介紹，實際依現場安排為準。）
             </p>
           </article>
 
-          <article class="border border-slate-200 rounded-xl p-4 bg-white">
-            <h4 class="font-bold text-lg text-forest-700 mb-2">紙教堂</h4>
+          <article class="border border-slate-200 rounded-xl p-3.5 bg-white">
+            <h4 class="font-bold text-lg text-forest-700 mb-1.5">紙教堂</h4>
             <p class="text-base text-slate-700 leading-relaxed">
               位於南投埔里桃米生態村的 Paper Dome 紙教堂，是象徵重生與希望的獨特建築。由 58 根堅固紙管構築，原為日本阪神大地震後的撫慰空間，後遠渡重洋來到埔里延續使命，環繞荷花池與生態綠地，是一處具人文深度的療癒聖地。
             </p>
@@ -474,14 +412,14 @@
     </section>
 
     <!-- 3. 住宿介紹 -->
-    <section id="panel-hotel" role="tabpanel" class="tab-panel hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="pb-5 mb-5 border-b border-slate-100">
-          <span class="inline-block px-3 py-1 rounded-full bg-lake-100 text-lake-800 text-base font-bold mb-1.5">
+    <section id="panel-hotel" role="tabpanel" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="pb-4 mb-4 border-b border-slate-100">
+          <span class="inline-block px-3 py-1 rounded-full bg-lake-100 text-lake-800 text-base font-bold mb-1">
             住宿飯店 • 1 晚
           </span>
           <h2 class="text-2xl font-bold text-slate-900">南投日月潭大飯店</h2>
-          <p class="text-base text-slate-700 mt-1.5">
+          <p class="text-base text-slate-700 mt-1">
             地址：南投縣魚池鄉水社村中山路 419 號
           </p>
           <p class="text-base text-slate-700 mt-1">
@@ -497,41 +435,41 @@
           </div>
         </div>
 
-        <p class="text-base text-slate-700 leading-relaxed mb-6">
+        <p class="text-base text-slate-700 leading-relaxed mb-5">
           坐落於日月潭南半月湖岸的「日月潭大飯店」，擁有零死角的湖景第一排絕佳視野。全館約八成客房面湖，部分房型更配有和室空間與景觀泡湯浴池，讓您隨時沉浸在湖光山色之中。飯店後方直通全球最美環湖自行車道並提供單車租借，館內亦設有兒童遊戲室與豐富休閒設施，兼顧親子同樂與悠閒度假品質。為響應環保，提醒貴賓入住時請自備牙刷等個人盥洗用品。
         </p>
 
         <!-- 入住須知重點 -->
-        <h3 class="text-lg font-bold text-slate-900 mb-4">入住須知</h3>
-        <div class="grid grid-cols-1 gap-4 text-base">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">入住須知</h3>
+        <div class="grid grid-cols-1 gap-3.5 text-base">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
             <div class="font-bold text-lake-800 mb-1">早餐供應時間與地點</div>
             <p class="text-slate-700">07:00 ~ 10:00，用餐地點為 <strong>B2 桂月坊</strong>，請持「早餐券」用餐。</p>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
             <div class="font-bold text-lake-800 mb-1">免費無線網路 Wi-Fi</div>
             <p class="text-slate-700">帳號：<code class="px-1.5 py-0.5 rounded bg-slate-200/80">smlh(房號)</code>　密碼：<code class="px-1.5 py-0.5 rounded bg-slate-200/80">0492855511</code></p>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
             <div class="font-bold text-lake-800 mb-1">房號樓層與房對房撥號</div>
             <p class="text-slate-700">9 樓以下前一碼為樓層，10 樓以上前兩碼為樓層。房對房：3 碼房號前＋「2」，4 碼房號直撥；櫃檯直撥「9」。</p>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
             <div class="font-bold text-lake-800 mb-1">客房免費飲品</div>
             <p class="text-slate-700">客房內提供之礦泉水、軟性飲料、咖啡茶包均可免費使用。</p>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
             <div class="font-bold text-lake-800 mb-1">休閒設施與自行車借用</div>
             <p class="text-slate-700">
               休閒設施位於 B3（08:00 ~ 22:00）。B2 連結日月潭自行車步道，免費自行車借用時間 07:00 ~ 17:30（每次 2 小時，雨天及夜間禁止借用）。
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
             <div class="font-bold text-lake-800 mb-1">環保備品、房卡與禁菸規定</div>
             <p class="text-slate-700">
               不提供一次性拋棄式備品；退房請繳回房卡或交給領隊，遺失需支付 100 元工本費；室內全面禁菸，違者最高可處新台幣一萬元罰鍰。
@@ -542,9 +480,9 @@
     </section>
 
     <!-- 4. 車輛座位表 -->
-    <section id="panel-seats" role="tabpanel" class="tab-panel hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="pb-4 mb-5 border-b border-slate-100 space-y-3">
+    <section id="panel-seats" role="tabpanel" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="pb-3.5 mb-4 border-b border-slate-100 space-y-2.5">
           <div>
             <h2 class="text-2xl font-bold text-slate-900">車輛座位表</h2>
             <p class="text-base text-slate-600 mt-0.5">點擊或搜尋姓名可快速標示您的座位位置</p>
@@ -559,23 +497,23 @@
           </div>
         </div>
 
-        <!-- 遊覽車平面配置圖（手機版加大字體與點擊高度） -->
-        <div class="w-full bg-slate-50 border-2 border-slate-300 rounded-3xl p-3.5 shadow-inner">
+        <!-- 遊覽車平面配置圖 -->
+        <div class="w-full bg-slate-50 border-2 border-slate-300 rounded-3xl p-3">
           <!-- 車頭區：駕駛員 & 領隊 -->
-          <div class="grid grid-cols-2 gap-2.5 pb-4 mb-4 border-b-2 border-dashed border-slate-300">
-            <div class="bg-slate-800 text-white rounded-xl py-3 px-2 text-center text-base font-bold">
+          <div class="grid grid-cols-2 gap-2 pb-3.5 mb-3.5 border-b-2 border-dashed border-slate-300">
+            <div class="bg-slate-800 text-white rounded-xl py-2.5 px-2 text-center text-base font-bold">
               駕駛員
             </div>
-            <div class="bg-lake-700 text-white rounded-xl py-3 px-2 text-center text-base font-bold">
+            <div class="bg-lake-700 text-white rounded-xl py-2.5 px-2 text-center text-base font-bold">
               領隊：陳俊寧
             </div>
           </div>
 
-          <!-- 座位網格（由 JS 依手冊座位表渲染，並支援高亮搜尋） -->
-          <div id="bus-seats-grid" class="space-y-2.5"></div>
+          <!-- 座位網格 -->
+          <div id="bus-seats-grid" class="space-y-2"></div>
 
           <!-- 車尾標示 -->
-          <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between text-base text-slate-600 font-medium">
+          <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-base text-slate-600 font-medium">
             <span>← 左側</span>
             <span>車尾</span>
             <span>右側 →</span>
@@ -585,12 +523,12 @@
     </section>
 
     <!-- 5. 分桌 -->
-    <section id="panel-tables" role="tabpanel" class="tab-panel hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="pb-4 mb-5 border-b border-slate-100 space-y-3">
+    <section id="panel-tables" role="tabpanel" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="pb-3.5 mb-4 border-b border-slate-100 space-y-2.5">
           <div>
             <h2 class="text-2xl font-bold text-slate-900">餐桌分配</h2>
-            <p class="text-base text-slate-600 mt-0.5">第一桌為固定名單；第二至第四桌為現場抽籤，可直接輸入人員姓名或抽籤紀錄</p>
+            <p class="text-base text-slate-600 mt-0.5">第一桌為固定名單；第二至第四桌為現場抽籤，輸入內容會自動保留</p>
           </div>
           <div class="w-full">
             <input
@@ -606,13 +544,13 @@
       </div>
     </section>
 
-    <!-- 6. 分房表 -->
-    <section id="panel-rooms" role="tabpanel" class="tab-panel hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="pb-4 mb-5 border-b border-slate-100 space-y-3">
+    <!-- 6. 分房表（單一完整列表，不拆頁） -->
+    <section id="panel-rooms" role="tabpanel" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="pb-3.5 mb-4 border-b border-slate-100 space-y-2.5">
           <div>
             <h2 class="text-2xl font-bold text-slate-900">分房表</h2>
-            <p class="text-base text-slate-600 mt-0.5">南投日月潭 2 日遊（住宿 1 晚）・共 22 組編號，亦可直接輸入房號暫存檢視</p>
+            <p class="text-base text-slate-600 mt-0.5">南投日月潭 2 日遊（住宿 1 晚）・共 22 組完整一覽</p>
           </div>
           <div class="w-full">
             <input
@@ -624,13 +562,13 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="w-full overflow-x-auto">
           <table class="w-full text-left border-collapse text-base">
             <thead>
               <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                <th class="py-3 px-3 font-semibold w-16 whitespace-nowrap">編號</th>
-                <th class="py-3 px-3 font-semibold">旅客姓名</th>
-                <th class="py-3 px-3 font-semibold w-32 whitespace-nowrap">房號</th>
+                <th class="py-2.5 px-2.5 font-semibold w-14 whitespace-nowrap">編號</th>
+                <th class="py-2.5 px-2.5 font-semibold">旅客姓名</th>
+                <th class="py-2.5 px-2.5 font-semibold w-28 whitespace-nowrap">房號</th>
               </tr>
             </thead>
             <tbody id="room-table-body" class="divide-y divide-slate-100"></tbody>
@@ -639,6 +577,62 @@
       </div>
     </section>
   </main>
+
+  <!-- 精簡底部固定分頁表 -->
+  <nav aria-label="手冊分頁" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 border-t border-slate-200 shadow-lg no-print">
+    <div class="max-w-md mx-auto px-2 py-1.5">
+      <div id="tab-list" role="tablist" class="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+        <button
+          role="tab"
+          aria-selected="true"
+          data-tab="info"
+          class="tab-btn active shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer bg-lake-700 text-white"
+        >
+          資訊注意
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-tab="itinerary"
+          class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+        >
+          行程
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-tab="hotel"
+          class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+        >
+          住宿
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-tab="seats"
+          class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+        >
+          座位表
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-tab="tables"
+          class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+        >
+          分桌
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-tab="rooms"
+          class="tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+        >
+          分房表
+        </button>
+      </div>
+    </div>
+  </nav>
 
   <script>
     (function () {
@@ -658,7 +652,7 @@
         { left: ['陳志源', ''], right: ['洪瑞文', '陳瑋傑'] }
       ];
 
-      // 餐桌分配資料（第一桌固定；第二至第四桌為現場抽籤，支援自行輸入）
+      // 餐桌分配資料（第一桌固定；第二至第四桌為現場抽籤，支援自行輸入並保留）
       const diningTables = [
         {
           id: 'table-1',
@@ -712,7 +706,16 @@
         { id: 22, guests: '陳瑋傑', room: '' }
       ];
 
-      // --- 分頁切換邏輯 ---
+      // 輔助函式：跳脫 HTML 特殊字元，避免輸入內容破壞 DOM 屬性
+      function escapeAttr(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      // --- 底部固定分頁切換邏輯 ---
       function initTabs() {
         const tabButtons = document.querySelectorAll('.tab-btn');
         const tabPanels = document.querySelectorAll('.tab-panel');
@@ -724,10 +727,10 @@
             btn.classList.toggle('active', isSelected);
             if (isSelected) {
               btn.className =
-                'tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-base font-semibold transition-all cursor-pointer bg-lake-700 text-white shadow-sm';
+                'tab-btn active shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer bg-lake-700 text-white';
             } else {
               btn.className =
-                'tab-btn shrink-0 px-4 py-2.5 rounded-xl text-base font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-100';
+                'tab-btn shrink-0 px-2.5 py-1.5 rounded-lg text-base font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100';
             }
           });
 
@@ -738,6 +741,15 @@
               panel.classList.add('hidden');
             }
           });
+
+          // 切換分頁時重新同步最新狀態，確保自行輸入內容完整顯示
+          if (targetId === 'tables') {
+            renderDiningTables(tableSearchInput ? tableSearchInput.value : '');
+          } else if (targetId === 'rooms') {
+            renderRoomTable(roomSearchInput ? roomSearchInput.value : '');
+          }
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         tabButtons.forEach((btn) => {
@@ -750,7 +762,6 @@
           });
         });
 
-        // 預設顯示第一個分頁
         switchTab('info');
       }
 
@@ -772,7 +783,7 @@
 
       function renderSeatCell(name, query) {
         if (!name) {
-          return `<div class="h-12 rounded-xl border border-dashed border-slate-200 bg-white/40 flex items-center justify-center text-base text-slate-300">—</div>`;
+          return `<div class="h-11 rounded-xl border border-dashed border-slate-200 bg-white/40 flex items-center justify-center text-base text-slate-300">—</div>`;
         }
         const isDoor = name === '安全門' || name === '後門';
         const isMatch = query && name.toLowerCase().includes(query.toLowerCase());
@@ -782,16 +793,16 @@
           classes = 'bg-slate-200/80 border-slate-300 text-slate-700 font-bold';
         }
         if (isMatch) {
-          classes = 'bg-lake-600 border-lake-700 text-white font-bold ring-2 ring-lake-300 scale-[1.02]';
+          classes = 'bg-lake-600 border-lake-700 text-white font-bold ring-2 ring-lake-300';
         }
 
         return `
           <button
             type="button"
-            data-seat-name="${name}"
-            class="seat-item h-12 px-1.5 rounded-xl border text-base font-medium transition-all flex items-center justify-center text-center cursor-pointer ${classes}"
+            data-seat-name="${escapeAttr(name)}"
+            class="seat-item h-11 px-1 rounded-xl border text-base font-medium transition flex items-center justify-center text-center cursor-pointer ${classes}"
           >
-            ${name}
+            ${escapeAttr(name)}
           </button>
         `;
       }
@@ -801,7 +812,7 @@
         busSeatsGrid.innerHTML = busRows
           .map(
             (row) => `
-            <div class="grid grid-cols-[1fr_1fr_14px_1fr_1fr] gap-1.5 items-center">
+            <div class="grid grid-cols-[1fr_1fr_12px_1fr_1fr] gap-1.5 items-center">
               ${renderSeatCell(row.left[0], query)}
               ${renderSeatCell(row.left[1], query)}
               <div class="text-slate-300 text-center select-none">|</div>
@@ -812,11 +823,10 @@
           )
           .join('');
 
-        // 點擊座位可快速高亮該名乘客
         busSeatsGrid.querySelectorAll('.seat-item').forEach((el) => {
           el.addEventListener('click', () => {
             const clickedName = el.dataset.seatName;
-            if (!clickedName || clickedName === '安全門' || clickedName === '後門') return;
+            if (!clickedName || clickedName === '安全門' || clickedName === '後門' || !seatSearchInput) return;
             seatSearchInput.value = seatSearchInput.value === clickedName ? '' : clickedName;
             renderBusSeats(seatSearchInput.value.trim());
           });
@@ -858,7 +868,7 @@
                             ? 'bg-lake-600 text-white font-semibold'
                             : 'bg-slate-50 text-slate-800'
                         }">
-                          <span>${member}</span>
+                          <span>${escapeAttr(member)}</span>
                           <span class="text-base ${hit ? 'text-lake-100' : 'text-slate-400'}">#${idx + 1}</span>
                         </li>
                       `;
@@ -868,16 +878,16 @@
               `;
             } else {
               membersHtml = `
-                <div class="space-y-2.5">
+                <div class="space-y-2">
                   ${table.members
                     .map((member, idx) => {
                       const hit = q && member.trim() !== '' && member.toLowerCase().includes(q);
                       return `
-                        <div class="flex items-center gap-2.5">
+                        <div class="flex items-center gap-2">
                           <span class="text-base text-slate-500 w-6 text-right shrink-0">${idx + 1}.</span>
                           <input
                             type="text"
-                            value="${member}"
+                            value="${escapeAttr(member)}"
                             data-table-id="${table.id}"
                             data-slot-index="${idx}"
                             placeholder="抽籤輸入姓名"
@@ -934,19 +944,20 @@
           })
           .join('');
 
-        // 綁定抽籤輸入框事件（更新資料但不中斷打字焦點）
+        // 綁定輸入與變更事件，即時寫回 diningTables 陣列確保不會遺失
         diningTablesGrid.querySelectorAll('.draw-input').forEach((input) => {
-          input.addEventListener('input', (e) => {
+          const syncSlotValue = (e) => {
             const tId = e.target.dataset.tableId;
             const sIdx = Number(e.target.dataset.slotIndex);
             const targetTable = diningTables.find((t) => t.id === tId);
-            if (targetTable) {
+            if (targetTable && Number.isInteger(sIdx) && sIdx >= 0) {
               targetTable.members[sIdx] = e.target.value;
             }
-          });
+          };
+          input.addEventListener('input', syncSlotValue);
+          input.addEventListener('change', syncSlotValue);
         });
 
-        // 綁定新增抽籤欄位按鈕
         diningTablesGrid.querySelectorAll('[data-add-slot]').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             const tId = e.currentTarget.dataset.addSlot;
@@ -969,7 +980,6 @@
       // --- 分房表渲染、搜尋與房號輸入 ---
       const roomTableBody = document.getElementById('room-table-body');
       const roomSearchInput = document.getElementById('room-search');
-      const roomDraftMap = new Map();
 
       function renderRoomTable(query = '') {
         if (!roomTableBody) return;
@@ -977,7 +987,7 @@
 
         const filtered = roomAssignments.filter((item) => {
           if (!q) return true;
-          const savedRoom = roomDraftMap.get(item.id) || item.room || '';
+          const savedRoom = item.room || '';
           return (
             String(item.id).includes(q) ||
             item.guests.toLowerCase().includes(q) ||
@@ -996,19 +1006,18 @@
 
         roomTableBody.innerHTML = filtered
           .map((item) => {
-            const roomVal = roomDraftMap.has(item.id) ? roomDraftMap.get(item.id) : item.room;
             return `
               <tr class="hover:bg-slate-50/80">
-                <td class="py-3.5 px-3 font-bold text-lake-800">${item.id}</td>
-                <td class="py-3.5 px-3 font-medium text-slate-800">${item.guests}</td>
-                <td class="py-3.5 px-3">
+                <td class="py-3 px-2.5 font-bold text-lake-800">${item.id}</td>
+                <td class="py-3 px-2.5 font-medium text-slate-800">${escapeAttr(item.guests)}</td>
+                <td class="py-3 px-2.5">
                   <input
                     type="text"
-                    value="${roomVal}"
+                    value="${escapeAttr(item.room)}"
                     data-room-id="${item.id}"
                     placeholder="填寫房號"
                     aria-label="編號 ${item.id} 房號"
-                    class="room-input w-28 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-lake-600 text-base"
+                    class="room-input w-24 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-lake-600 text-base"
                   />
                 </td>
               </tr>
@@ -1017,10 +1026,15 @@
           .join('');
 
         roomTableBody.querySelectorAll('.room-input').forEach((input) => {
-          input.addEventListener('input', (e) => {
+          const syncRoom = (e) => {
             const id = Number(e.target.dataset.roomId);
-            roomDraftMap.set(id, e.target.value);
-          });
+            const targetItem = roomAssignments.find((r) => r.id === id);
+            if (targetItem) {
+              targetItem.room = e.target.value;
+            }
+          };
+          input.addEventListener('input', syncRoom);
+          input.addEventListener('change', syncRoom);
         });
       }
 
