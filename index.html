@@ -44,14 +44,14 @@
     html {
       -webkit-tap-highlight-color: transparent;
       scroll-behavior: smooth;
-      font-size: 17px;
+      font-size: 16px;
     }
     body {
       font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif;
       background-color: #f3f7f8;
       color: #1e293b;
       font-size: 1rem;
-      line-height: 1.7;
+      line-height: 1.65;
     }
     .tab-panel {
       display: none;
@@ -72,6 +72,12 @@
       animation: fadeIn 0.2s ease-out;
     }
     .hsr-panel.active {
+      display: block;
+    }
+    .spot-content {
+      display: none;
+    }
+    .spot-content.open {
       display: block;
     }
     @keyframes fadeIn {
@@ -119,10 +125,10 @@
           aria-selected="true"
           aria-controls="panel-meet"
           onclick="switchTab('meet')"
-          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-3 px-2 rounded-2xl text-sm sm:text-base font-semibold transition-all bg-lake-600 text-white border border-lake-600 shadow-sm"
+          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-xs sm:text-base font-semibold transition-all bg-lake-600 text-white border border-lake-600 shadow-sm leading-snug text-center"
         >
-          <span aria-hidden="true">🚄</span>
-          <span>旅遊資訊</span>
+          <span aria-hidden="true" class="text-lg">🚄</span>
+          <span class="whitespace-nowrap">旅遊資訊</span>
         </button>
 
         <button
@@ -132,10 +138,10 @@
           aria-selected="false"
           aria-controls="panel-itinerary"
           onclick="switchTab('itinerary')"
-          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-3 px-2 rounded-2xl text-sm sm:text-base font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-lake-300 hover:bg-lake-50/60"
+          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-xs sm:text-base font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-lake-300 hover:bg-lake-50/60 leading-snug text-center"
         >
-          <span aria-hidden="true">🗺️</span>
-          <span>每日行程</span>
+          <span aria-hidden="true" class="text-lg">🗺️</span>
+          <span class="whitespace-nowrap">每日行程</span>
         </button>
 
         <button
@@ -145,10 +151,10 @@
           aria-selected="false"
           aria-controls="panel-hotel"
           onclick="switchTab('hotel')"
-          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-3 px-2 rounded-2xl text-sm sm:text-base font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-lake-300 hover:bg-lake-50/60"
+          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-xs sm:text-base font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-lake-300 hover:bg-lake-50/60 leading-snug text-center"
         >
-          <span aria-hidden="true">🏨</span>
-          <span>住宿須知</span>
+          <span aria-hidden="true" class="text-lg">🏨</span>
+          <span class="whitespace-nowrap">住宿須知</span>
         </button>
 
         <button
@@ -158,10 +164,10 @@
           aria-selected="false"
           aria-controls="panel-notes"
           onclick="switchTab('notes')"
-          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-3 px-2 rounded-2xl text-sm sm:text-base font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-lake-300 hover:bg-lake-50/60"
+          class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-xs sm:text-base font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-lake-300 hover:bg-lake-50/60 leading-snug text-center"
         >
-          <span aria-hidden="true">📌</span>
-          <span>注意事項</span>
+          <span aria-hidden="true" class="text-lg">📌</span>
+          <span class="whitespace-nowrap">注意事項</span>
         </button>
       </div>
     </div>
@@ -203,29 +209,35 @@
 
         <!-- 12/7 高鐵內容 -->
         <div id="hsr-panel-1207" class="hsr-panel active space-y-3">
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-            <div class="flex items-center justify-between flex-wrap gap-1 mb-1.5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-1.5">
               <span class="font-bold text-lake-700 text-base">高鐵 0809 車次</span>
-              <span class="text-sm bg-lake-100 text-lake-800 px-2.5 py-0.5 rounded-md font-medium">抵達台中 09:15</span>
+              <span class="text-xs sm:text-sm bg-lake-100 text-lake-800 px-3 py-1 rounded-full font-semibold whitespace-nowrap">抵達台中 09:15</span>
             </div>
-            <div class="flex flex-wrap gap-x-3 gap-y-1 text-sm sm:text-base text-slate-700">
-              <span>台北 <strong>08:11</strong></span>
-              <span>→ 板橋 <strong>08:19</strong></span>
-              <span>→ 新竹 <strong>08:47</strong></span>
-              <span>→ 苗栗 <strong>08:58</strong></span>
-              <span>→ 台中 <strong>09:15</strong></span>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm text-slate-700">
+              <span class="px-3 py-1 rounded-full bg-white border border-slate-200 whitespace-nowrap">台北 <strong>08:11</strong></span>
+              <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-slate-200 whitespace-nowrap">板橋 <strong>08:19</strong></span>
+              <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-slate-200 whitespace-nowrap">新竹 <strong>08:47</strong></span>
+              <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-slate-200 whitespace-nowrap">苗栗 <strong>08:58</strong></span>
+              <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-lake-600 text-white font-semibold whitespace-nowrap">台中 <strong>09:15</strong></span>
             </div>
           </div>
 
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-            <div class="flex items-center justify-between flex-wrap gap-1 mb-1.5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-1.5">
               <span class="font-bold text-lake-700 text-base">高鐵 0810 車次</span>
-              <span class="text-sm bg-lake-100 text-lake-800 px-2.5 py-0.5 rounded-md font-medium">抵達台中 09:34</span>
+              <span class="text-xs sm:text-sm bg-lake-100 text-lake-800 px-3 py-1 rounded-full font-semibold whitespace-nowrap">抵達台中 09:34</span>
             </div>
-            <div class="flex flex-wrap gap-x-3 gap-y-1 text-sm sm:text-base text-slate-700">
-              <span>左營 <strong>08:25</strong></span>
-              <span>→ 雲林 <strong>09:12</strong></span>
-              <span>→ 台中 <strong>09:34</strong></span>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm text-slate-700">
+              <span class="px-3 py-1 rounded-full bg-white border border-slate-200 whitespace-nowrap">左營 <strong>08:25</strong></span>
+              <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-slate-200 whitespace-nowrap">雲林 <strong>09:12</strong></span>
+              <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-lake-600 text-white font-semibold whitespace-nowrap">台中 <strong>09:34</strong></span>
             </div>
           </div>
 
@@ -241,23 +253,35 @@
 
         <!-- 12/8 高鐵內容 -->
         <div id="hsr-panel-1208" class="hsr-panel space-y-3">
-          <div class="rounded-xl bg-amber-50/60 border border-amber-200/80 p-3.5">
-            <div class="font-bold text-amber-900 text-base mb-1.5">高鐵 1550 車次</div>
-            <div class="flex flex-wrap gap-x-3 gap-y-1 text-sm sm:text-base text-slate-700">
-              <span>台中 <strong>17:04</strong></span>
-              <span>→ 苗栗 <strong>17:24</strong></span>
-              <span>→ 新竹 <strong>17:39</strong></span>
-              <span>→ 板橋 <strong>18:05</strong></span>
-              <span>→ 台北 <strong>18:13</strong></span>
+          <div class="rounded-2xl bg-amber-50/60 border border-amber-200/80 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-1.5">
+              <span class="font-bold text-amber-900 text-base">高鐵 1550 車次</span>
+              <span class="text-xs sm:text-sm bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-semibold whitespace-nowrap">抵達台北 18:13</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm text-slate-700">
+              <span class="px-3 py-1 rounded-full bg-white border border-amber-200 whitespace-nowrap">台中 <strong>17:04</strong></span>
+              <span class="text-amber-600 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-amber-200 whitespace-nowrap">苗栗 <strong>17:24</strong></span>
+              <span class="text-amber-600 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-amber-200 whitespace-nowrap">新竹 <strong>17:39</strong></span>
+              <span class="text-amber-600 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-amber-200 whitespace-nowrap">板橋 <strong>18:05</strong></span>
+              <span class="text-amber-600 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-amber-600 text-white font-semibold whitespace-nowrap">台北 <strong>18:13</strong></span>
             </div>
           </div>
 
-          <div class="rounded-xl bg-amber-50/60 border border-amber-200/80 p-3.5">
-            <div class="font-bold text-amber-900 text-base mb-1.5">高鐵 0841 車次</div>
-            <div class="flex flex-wrap gap-x-3 gap-y-1 text-sm sm:text-base text-slate-700">
-              <span>台中 <strong>17:17</strong></span>
-              <span>→ 雲林 <strong>17:41</strong></span>
-              <span>→ 左營 <strong>18:25</strong></span>
+          <div class="rounded-2xl bg-amber-50/60 border border-amber-200/80 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-1.5">
+              <span class="font-bold text-amber-900 text-base">高鐵 0841 車次</span>
+              <span class="text-xs sm:text-sm bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-semibold whitespace-nowrap">抵達左營 18:25</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm text-slate-700">
+              <span class="px-3 py-1 rounded-full bg-white border border-amber-200 whitespace-nowrap">台中 <strong>17:17</strong></span>
+              <span class="text-amber-600 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-white border border-amber-200 whitespace-nowrap">雲林 <strong>17:41</strong></span>
+              <span class="text-amber-600 font-bold" aria-hidden="true">→</span>
+              <span class="px-3 py-1 rounded-full bg-amber-600 text-white font-semibold whitespace-nowrap">左營 <strong>18:25</strong></span>
             </div>
           </div>
         </div>
@@ -324,13 +348,13 @@
     <!-- ==================== 分頁 2：每日行程 ==================== -->
     <section id="panel-itinerary" role="tabpanel" aria-labelledby="tab-itinerary" class="tab-panel space-y-4">
       <!-- DAY 1 / DAY 2 切換按鈕列 -->
-      <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 flex items-center gap-2">
+      <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 grid grid-cols-2 gap-2">
         <button
           type="button"
           id="day-btn-1"
           aria-pressed="true"
           onclick="switchDay(1)"
-          class="flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition bg-lake-600 text-white shadow-sm"
+          class="py-2.5 px-2 sm:px-4 rounded-xl text-sm sm:text-base font-bold transition bg-lake-600 text-white shadow-sm whitespace-nowrap"
         >
           DAY 1（12/07 一）
         </button>
@@ -339,7 +363,7 @@
           id="day-btn-2"
           aria-pressed="false"
           onclick="switchDay(2)"
-          class="flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200/70"
+          class="py-2.5 px-2 sm:px-4 rounded-xl text-sm sm:text-base font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200/70 whitespace-nowrap"
         >
           DAY 2（12/08 二）
         </button>
@@ -347,116 +371,183 @@
 
       <!-- DAY 1 -->
       <div id="day-panel-1" class="day-panel active bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
-        <div class="flex items-center gap-2.5 mb-3">
-          <span class="px-3 py-1 rounded-full text-sm font-bold bg-lake-600 text-white">DAY 1</span>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900">12/07（一）湖光山色與尾牙晚宴</h2>
+        <div class="flex items-center gap-3 mb-3.5">
+          <span class="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-lake-600 to-lake-800 text-white flex flex-col items-center justify-center leading-tight shadow-sm">
+            <span class="text-[11px] font-semibold tracking-wider opacity-90">DAY</span>
+            <span class="text-xl font-bold">1</span>
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">12/07（一）湖光山色與尾牙晚宴</h2>
         </div>
 
         <!-- 餐飲與尾牙重點資訊 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3.5 text-sm sm:text-base">
-          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
-            <span class="font-bold text-amber-900">12/7 午餐：</span>
-            <span class="text-slate-800 font-semibold">野鴨谷餐廳</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 text-sm sm:text-base">
+          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-center gap-2">
+            <span class="text-lg" aria-hidden="true">🍽️</span>
+            <div>
+              <span class="font-bold text-amber-900">12/7 午餐：</span>
+              <span class="text-slate-800 font-semibold">野鴨谷餐廳</span>
+            </div>
           </div>
-          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
-            <span class="font-bold text-amber-900">12/7 尾牙地點：</span>
-            <span class="text-slate-800 font-semibold">B1 月華廊</span>
+          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-center gap-2">
+            <span class="text-lg" aria-hidden="true">🥂</span>
+            <div>
+              <span class="font-bold text-amber-900">12/7 尾牙地點：</span>
+              <span class="text-slate-800 font-semibold">B1 月華廊</span>
+            </div>
           </div>
         </div>
 
-        <!-- 行程動線標籤 -->
-        <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-medium text-lake-800 bg-lake-50 p-3.5 rounded-xl border border-lake-100 mb-4">
-          <span>台中高鐵站</span>
-          <span>→</span>
-          <span>車埕老街</span>
-          <span>→</span>
-          <span>風味團體合菜（野鴨谷餐廳）</span>
-          <span>→</span>
-          <span>伊達邵碼頭商店街</span>
-          <span>→</span>
-          <span>日月潭搭船遊湖（伊達邵→玄光寺→水社）</span>
-          <span>→</span>
-          <span>向山遊客中心</span>
-          <span>→</span>
-          <span>辦理飯店入住</span>
-          <span>→</span>
-          <strong class="text-amber-800">飯店尾牙晚宴（B1 月華廊）</strong>
+        <!-- DAY 1 行程動線（每個項目以圓框包起） -->
+        <div class="flex flex-wrap items-center gap-2 bg-lake-50/80 p-3.5 rounded-2xl border border-lake-100 mb-5 text-sm sm:text-base">
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-lake-800 font-semibold border border-lake-200 shadow-2xs">台中高鐵站</span>
+          <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-lake-800 font-semibold border border-lake-200 shadow-2xs">車埕老街</span>
+          <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-lake-800 font-semibold border border-lake-200 shadow-2xs">風味團體合菜（野鴨谷餐廳）</span>
+          <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-lake-800 font-semibold border border-lake-200 shadow-2xs">伊達邵碼頭商店街</span>
+          <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-lake-800 font-semibold border border-lake-200 shadow-2xs">日月潭搭船遊湖（伊達邵→玄光寺→水社）</span>
+          <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-lake-800 font-semibold border border-lake-200 shadow-2xs">向山遊客中心</span>
+          <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-lake-800 font-semibold border border-lake-200 shadow-2xs">辦理飯店入住</span>
+          <span class="text-lake-500 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-amber-100/90 text-amber-950 font-bold border border-amber-300 shadow-2xs">飯店尾牙晚宴（B1 月華廊）</span>
         </div>
 
-        <!-- DAY 1 景點介紹 -->
-        <div class="space-y-3">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">車埕老街</h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-1">
+        <!-- DAY 1 景點介紹（點擊展開） -->
+        <div class="space-y-2.5">
+          <div class="text-sm font-bold text-slate-500 px-1">📖 景點介紹（點擊展開）</div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleSpot(this)"
+              aria-expanded="false"
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left font-bold text-slate-900 text-base hover:bg-slate-100/80 transition"
+            >
+              <span>車埕老街</span>
+              <span class="spot-arrow text-lake-600 text-sm font-semibold shrink-0 whitespace-nowrap">點擊展開 ▾</span>
+            </button>
+            <div class="spot-content px-4 pb-4 pt-2 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70">
               南投車埕老街是集集鐵道支線終點的懷舊小鎮，被譽為「小京都」或「最後的火車站」，充滿日式木造風情。早期因伐木業興盛，如今保留木業展示館、貯木池、老街建築等歷史遺蹟，結合鐵道風光、木工 DIY 與在地美食（如木桶便當），是充滿文青感與日式風情的山城景點。
-            </p>
+            </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">日月潭搭船遊湖 & 伊達邵商圈</h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-1">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleSpot(this)"
+              aria-expanded="false"
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left font-bold text-slate-900 text-base hover:bg-slate-100/80 transition"
+            >
+              <span>日月潭搭船遊湖 &amp; 伊達邵商圈</span>
+              <span class="spot-arrow text-lake-600 text-sm font-semibold shrink-0 whitespace-nowrap">點擊展開 ▾</span>
+            </button>
+            <div class="spot-content px-4 pb-4 pt-2 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70">
               日月潭由山與水交融而成，雲水氣與層次分明的山景變化渾然天成，享有臺灣八景美譽。搭船串聯伊達邵、玄光寺與水社；伊達邵市內有風味餐廳、特產店與表演舞台，享受美食之餘也能感受邵族文化風情。
-            </p>
+            </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">向山遊客中心</h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-1">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleSpot(this)"
+              aria-expanded="false"
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left font-bold text-slate-900 text-base hover:bg-slate-100/80 transition"
+            >
+              <span>向山遊客中心</span>
+              <span class="spot-arrow text-lake-600 text-sm font-semibold shrink-0 whitespace-nowrap">點擊展開 ▾</span>
+            </button>
+            <div class="spot-content px-4 pb-4 pt-2 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70">
               位於臺 21 線水社隧道附近，鳥瞰建築猶如雙手環抱日月潭湖光山色，擁有兩個長度達 34 公尺、高 8 公尺的超大跨度頂版結構，讓湖景穿過寬闊空間映入眼簾，宛如一件與自然對話的建築藝術品。
-            </p>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- DAY 2 -->
       <div id="day-panel-2" class="day-panel bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
-        <div class="flex items-center gap-2.5 mb-3">
-          <span class="px-3 py-1 rounded-full text-sm font-bold bg-tea-600 text-white">DAY 2</span>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900">12/08（二）紅茶茶香與桃米生態</h2>
+        <div class="flex items-center gap-3 mb-3.5">
+          <span class="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-tea-600 to-tea-700 text-white flex flex-col items-center justify-center leading-tight shadow-sm">
+            <span class="text-[11px] font-semibold tracking-wider opacity-90">DAY</span>
+            <span class="text-xl font-bold">2</span>
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">12/08（二）紅茶茶香與桃米生態</h2>
         </div>
 
         <!-- 午餐重點資訊 -->
-        <div class="mb-3.5 text-sm sm:text-base">
-          <div class="p-3 rounded-xl bg-tea-50 border border-tea-200/80">
-            <span class="font-bold text-tea-700">12/8 午餐：</span>
-            <span class="text-slate-800 font-semibold">阿滿姨庄腳菜</span>
+        <div class="mb-4 text-sm sm:text-base">
+          <div class="p-3 rounded-xl bg-tea-50 border border-tea-200/80 flex items-center gap-2">
+            <span class="text-lg" aria-hidden="true">🍲</span>
+            <div>
+              <span class="font-bold text-tea-700">12/8 午餐：</span>
+              <span class="text-slate-800 font-semibold">阿滿姨庄腳菜</span>
+            </div>
           </div>
         </div>
 
-        <!-- 行程動線標籤 -->
-        <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-medium text-tea-700 bg-tea-50 p-3.5 rounded-xl border border-tea-100 mb-4">
-          <span>喝喝茶紅茶主題館</span>
-          <span>→</span>
-          <span>桃米社區（百香果農事體驗）</span>
-          <span>→</span>
-          <span>桃米社區風味午餐（阿滿姨庄腳菜）</span>
-          <span>→</span>
-          <span>紙教堂散步參觀</span>
-          <span>→</span>
-          <strong class="text-slate-900">台中高鐵站，賦歸</strong>
+        <!-- DAY 2 行程動線（每個項目以圓框包起） -->
+        <div class="flex flex-wrap items-center gap-2 bg-tea-50/80 p-3.5 rounded-2xl border border-tea-100 mb-5 text-sm sm:text-base">
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-tea-700 font-semibold border border-tea-200 shadow-2xs">喝喝茶紅茶主題館</span>
+          <span class="text-tea-600 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-tea-700 font-semibold border border-tea-200 shadow-2xs">桃米社區（百香果農事體驗）</span>
+          <span class="text-tea-600 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-tea-700 font-semibold border border-tea-200 shadow-2xs">桃米社區風味午餐（阿滿姨庄腳菜）</span>
+          <span class="text-tea-600 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white text-tea-700 font-semibold border border-tea-200 shadow-2xs">紙教堂散步參觀</span>
+          <span class="text-tea-600 font-bold" aria-hidden="true">→</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-slate-800 text-white font-bold shadow-2xs">台中高鐵站，賦歸</span>
         </div>
 
-        <!-- DAY 2 景點介紹 -->
-        <div class="space-y-3">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">喝喝茶紅茶主題館</h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-1">
+        <!-- DAY 2 景點介紹（點擊展開） -->
+        <div class="space-y-2.5">
+          <div class="text-sm font-bold text-slate-500 px-1">📖 景點介紹（點擊展開）</div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleSpot(this)"
+              aria-expanded="false"
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left font-bold text-slate-900 text-base hover:bg-slate-100/80 transition"
+            >
+              <span>喝喝茶紅茶主題館</span>
+              <span class="spot-arrow text-tea-700 text-sm font-semibold shrink-0 whitespace-nowrap">點擊展開 ▾</span>
+            </button>
+            <div class="spot-content px-4 pb-4 pt-2 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70">
               臺灣香日月潭紅茶廠「Hohocha 喝喝茶」坐落於距離日月潭約 5 公里的台 21 線上，以深木質調打造的日式建築隱身山林茶香之中。一樓將生產線與參觀動線結合，每台機器附有解說牌，詳細介紹製茶八大程序。
-            </p>
+            </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">桃米社區（百香果農事體驗）</h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-1">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleSpot(this)"
+              aria-expanded="false"
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left font-bold text-slate-900 text-base hover:bg-slate-100/80 transition"
+            >
+              <span>桃米社區（百香果農事體驗）</span>
+              <span class="spot-arrow text-tea-700 text-sm font-semibold shrink-0 whitespace-nowrap">點擊展開 ▾</span>
+            </button>
+            <div class="spot-content px-4 pb-4 pt-2 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70">
               埔里百香果聞名全台，在果棚底下體驗採果樂趣，體驗結束後還可帶走 800 公克百香果。
-            </p>
+            </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">紙教堂</h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-1">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleSpot(this)"
+              aria-expanded="false"
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left font-bold text-slate-900 text-base hover:bg-slate-100/80 transition"
+            >
+              <span>紙教堂</span>
+              <span class="spot-arrow text-tea-700 text-sm font-semibold shrink-0 whitespace-nowrap">點擊展開 ▾</span>
+            </button>
+            <div class="spot-content px-4 pb-4 pt-2 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/70">
               位於南投埔里桃米生態村的 Paper Dome 紙教堂，由 58 根堅固紙管構築而成，象徵重生與希望。園區環繞荷花池與生態綠地，融合紙造建築美學、社區重生故事與自然生態，是極具人文溫度的療癒景點。
-            </p>
+            </div>
           </div>
         </div>
       </div>
@@ -537,6 +628,22 @@
     <section id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" class="tab-panel space-y-4">
       <!-- 天氣預報與穿搭建議 -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-lake-200 space-y-3">
+        <!-- 12月氣溫與日夜溫差視覺卡片 -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200/80">
+            <div class="text-xs font-semibold text-amber-800">☀️ 白天最高</div>
+            <div class="text-lg sm:text-xl font-bold text-amber-900 mt-0.5">27°C</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200/80">
+            <div class="text-xs font-semibold text-sky-800">🌙 早晚最低</div>
+            <div class="text-lg sm:text-xl font-bold text-sky-900 mt-0.5">19°C</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200/80">
+            <div class="text-xs font-semibold text-teal-800">💧 傍晚清晨濕度</div>
+            <div class="text-base sm:text-lg font-bold text-teal-900 mt-0.5">80–90%+</div>
+          </div>
+        </div>
+
         <div class="flex items-center justify-between flex-wrap gap-2">
           <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
             <span>🌤️</span>
@@ -634,8 +741,44 @@
         if (btn) {
           btn.setAttribute('aria-selected', String(isActive));
           btn.className = isActive
-            ? 'tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-3 px-2 rounded-2xl text-sm sm:text-base font-semibold transition-all bg-lake-600 text-white border border-lake-600 shadow-sm'
-            : 'tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-3 px-2 rounded-2xl text-sm sm:text-base font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-lake-300 hover:bg-lake-50/60';
+            ? 'tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-sm sm:text-base font-semibold transition-all bg-lake-600 text-white border border-lake-600 shadow-sm leading-snug text-center'
+            : 'tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2.5 px-1.5 rounded-2xl text-sm sm:text-base font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-lake-300 hover:bg-lake-50/60 leading-snug text-center';
+        }
+
+        if (panel) {
+          if (isActive) {
+            panel.classList.add('active');
+          } else {
+            panel.classList.remove('active');
+          }
+        }
+      });
+
+      // 切換到每日行程時，確保目前選中的 DAY 面板正常顯示
+      if (tabKey === 'itinerary') {
+        const activeDayBtn = document.getElementById('day-btn-2');
+        const isDay2Selected = activeDayBtn && activeDayBtn.getAttribute('aria-pressed') === 'true';
+        switchDay(isDay2Selected ? 2 : 1);
+      }
+    }
+
+    /**
+     * 切換每日行程（DAY 1 與 DAY 2）。
+     * @param {number|string} dayNum - 1 | 2
+     */
+    function switchDay(dayNum) {
+      const targetDay = String(dayNum);
+
+      ['1', '2'].forEach((num) => {
+        const btn = document.getElementById(`day-btn-${num}`);
+        const panel = document.getElementById(`day-panel-${num}`);
+        const isActive = num === targetDay;
+
+        if (btn) {
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.className = isActive
+            ? 'py-2.5 px-2 sm:px-4 rounded-xl text-sm sm:text-base font-bold transition bg-lake-600 text-white shadow-sm whitespace-nowrap'
+            : 'py-2.5 px-2 sm:px-4 rounded-xl text-sm sm:text-base font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200/70 whitespace-nowrap';
         }
 
         if (panel) {
@@ -676,30 +819,24 @@
     }
 
     /**
-     * 切換每日行程（DAY 1 與 DAY 2）。
-     * @param {number} dayNum - 1 | 2
+     * 點擊展開或收合個別景點介紹內容。
+     * @param {HTMLButtonElement} btn - 被點擊的景點標題按鈕
      */
-    function switchDay(dayNum) {
-      [1, 2].forEach((num) => {
-        const btn = document.getElementById(`day-btn-${num}`);
-        const panel = document.getElementById(`day-panel-${num}`);
-        const isActive = num === dayNum;
+    function toggleSpot(btn) {
+      if (!btn || !btn.parentElement) return;
+      const content = btn.parentElement.querySelector('.spot-content');
+      const arrow = btn.querySelector('.spot-arrow');
+      if (!content) return;
 
-        if (btn) {
-          btn.setAttribute('aria-pressed', String(isActive));
-          btn.className = isActive
-            ? 'flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition bg-lake-600 text-white shadow-sm'
-            : 'flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200/70';
-        }
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const nextState = !isExpanded;
 
-        if (panel) {
-          if (isActive) {
-            panel.classList.add('active');
-          } else {
-            panel.classList.remove('active');
-          }
-        }
-      });
+      btn.setAttribute('aria-expanded', String(nextState));
+      content.classList.toggle('open', nextState);
+
+      if (arrow) {
+        arrow.textContent = nextState ? '點擊收合 ▴' : '點擊展開 ▾';
+      }
     }
   </script>
 </body>
